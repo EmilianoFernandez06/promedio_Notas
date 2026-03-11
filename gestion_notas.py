@@ -1,19 +1,32 @@
 import json
 
+class Alumno:
+    def __init__(self, nombre, registro=None):
+        # Estas son las "propiedades" del objeto
+        self.nombre = nombre
+        self.registro = registro if registro else {}
+        self.promedio = 0.0
+
+    # Este es un "método" (una función que solo los Alumnos tienen)
+    def calcular_promedio(self):
+        if self.registro:
+            self.promedio = sum(self.registro.values()) / len(self.registro)
+        else:
+            self.promedio = 0.0
+        return self.promedio
+
 # INTENTAMOS LEER EL ARCHIVO SI EXISTE
-def cargar_archivo(nombre_archivo):  # AHORA GUARDAMOS TODOS LOS PASOS EN FUNCIONES PARA QUE SEA UN CODIGO MAS ORGANIZADO
+def cargar_archivo(nombre_archivo , nombre_alumno):  # AHORA GUARDAMOS TODOS LOS PASOS EN FUNCIONES PARA QUE SEA UN CODIGO MAS ORGANIZADO
     nombre_json = nombre_archivo.replace(".txt", ".json")
     try:
         with open(nombre_json, "r") as archivo:
             datos = json.load(archivo)  # Esto es para cargar los datos del archivo JSON al diccionario "datos", utilizando la función load() de la biblioteca json.
             print (f"Datos cargados del archivo {nombre_json} !! ")
             print(f"Datos cargados con exito !! ")
-            return datos["Registro"] # Esto es para devolver el diccionario "Registro" que se encuentra dentro del diccionario "datos", utilizando la clave "Registro" para acceder a él.
+            return Alumno(datos["Alumno"], datos["Registro"]) # Esto es para devolver el diccionario "Registro" que se encuentra dentro del diccionario "datos", utilizando la clave "Registro" para acceder a él.
     except (FileNotFoundError, json.JSONDecodeError):
         print(f"No se encontro el archivo {nombre_archivo} , se creara un nuevo archivo al guardar los datos.")
-    return {} # Si el archivo no existe, devolvemos un diccionario vacío para que el programa pueda continuar sin errores.
-
-
+    return  Alumno(nombre_alumno)  # Esto es para devolver un nuevo objeto de la clase Alumno con el nombre del alumno, en caso de que no se haya encontrado el archivo o haya habido un error al cargarlo.
 #   PEDIMOS AL USUARIO QUE INGRESE EL NOMBRE DE MATERIA Y SU NOTA RESPECTIVO
 def ingresar_datos(registro):
     while True:
