@@ -1,7 +1,0 @@
-Materia: Matematica - Nota: 10.0
-Materia: Lengua - Nota: 4.0
-Materia: Programacion - Nota: 8.0
-Materia: Educacion fisica - Nota: 9.0
-Materia: Catequesis - Nota: 8.0
-Materia: Teatro - Nota: 9.0
-El promedio de las notas es de : 8.00

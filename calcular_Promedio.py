@@ -76,7 +76,6 @@ while True:
         print (f"Elegiste la opcion de salir , ¡Hasta Luego!")
         break
 
-#   ACA CALCULAMOS PROMEDIO Y LE PEDIMOS A LA MAQUINA QUE NOS DE LA MEJOR MATERIA Y SU NOTA.
 
 
 
