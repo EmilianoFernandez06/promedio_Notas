@@ -55,15 +55,15 @@ def ingresar_datos(registro):
 
 # VAMOS A GUARDAR LAS NOTAS EN UN ARCHIVO
 
-def guardar_archivo(diccionario_a_guardar, promedio, nombre_archivo,alumno):
+def guardar_archivo(objeto_alumno, nombre_archivo):
     nombre_json = nombre_archivo.replace(".txt", ".json") # Esto es para crear el nombre del archivo JSON a partir del nombre del archivo de texto, reemplazando la extensión ".txt" por ".json".
     datos_completos = {
 
-        "Alumno":alumno,
-        "Registro": diccionario_a_guardar,
-        "Promedio": promedio
+        "Alumno":objeto_alumno.nombre,
+        "Registro":objeto_alumno.registro,
+        "Promedio": objeto_alumno.calcular_promedio()
     }
     with open(nombre_json, "w") as archivo:  # El "w" es para escribir en el archivo, si el archivo no existe se crea, y si existe se sobreescribe.
         json.dump(datos_completos,archivo, indent=4) # Esto es para guardar el diccionario en el archivo JSON, utilizando la función dump() de la biblioteca json, y el parámetro indent=4 para darle formato al archivo JSON.
     
-    print(f"Datos guardados con exito en el archivo {nombre_json}!!")
+    print(f"Datos guardados con exito en el archivo {objeto_alumno.nombre}!!")

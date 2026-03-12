@@ -46,7 +46,7 @@ while True:
             peor_nota = objeto_alumno.registro[peor_materia]  # Esto es para obtener la nota de la peor materia, utilizando el nombre de la materia como clave para acceder al valor en el diccionario.
     
             print(f"La peor materia es {peor_materia} con una nota de {peor_nota}")
-            guardar_archivo(objeto_alumno.registro, promedio, nombre_fichero, objeto_alumno.nombre)
+            guardar_archivo(objeto_alumno, nombre_fichero) # Esto es para guardar los datos del alumno en el archivo JSON, utilizando la función guardar_archivo() que definimos anteriormente.
         else:
             print("No se ingresaron materias ni notas del alumno .")
             
@@ -64,7 +64,7 @@ while True:
         if confirmar_guardar.lower() == "si":
             if objeto_alumno.registro:
                 promedio = sum(objeto_alumno.registro.values()) / len(objeto_alumno.registro)
-                guardar_archivo(objeto_alumno.registro, promedio, nombre_fichero, objeto_alumno.nombre)
+                guardar_archivo(objeto_alumno, nombre_fichero)
             else:
                 print("No haydatos para guardar.")
         nuevo_nombre = input("Ingrese el nombre del alumno: ").strip().capitalize()
